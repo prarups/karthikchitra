@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedding Invitation | Karthik & Chitra</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Great+Vibes&family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --royal-cream: #FFFDF5;
+            --emerald-green: #0A4D3C;
+            --rich-gold: #C5A059;
+            --accent-gold: #D4AF37;
+            --soft-tan: #F4EBD0;
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--royal-cream);
+            color: var(--emerald-green);
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .bg-pattern {
+            position: fixed;
+            inset: 0;
+            background-image: url('https://www.transparenttextures.com/patterns/pinstriped-suit.png');
+            opacity: 0.4;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Curtain Styles */
+        #invitation-wrapper {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: flex;
+            background: var(--emerald-green);
+        }
+
+        .curtain-panel {
+            width: 50%;
+            height: 100%;
+            background-color: var(--emerald-green);
+            background-image: url('https://www.transparenttextures.com/patterns/paper-fibers.png');
+            transition: transform 2.5s cubic-bezier(0.7, 0, 0.3, 1);
+            position: relative;
+        }
+
+        .curtain-left { border-right: 2px solid var(--rich-gold); }
+        .curtain-right { border-left: 2px solid var(--rich-gold); }
+
+        .center-seal {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10001;
+            transition: opacity 0.8s ease, transform 1s ease;
+            text-align: center;
+            width: 100%;
+        }
+
+        .is-opened .curtain-left { transform: translateX(-100%); }
+        .is-opened .curtain-right { transform: translateX(100%); }
+        .is-opened .center-seal { opacity: 0; transform: translate(-50%, -60%); }
+        .is-opened #invitation-wrapper { pointer-events: none; visibility: hidden; transition: visibility 0s 2.5s; }
+
+        /* Typography */
+        .font-playfair { font-family: 'Playfair Display', serif; }
+        .font-cinzel { font-family: 'Cinzel', serif; }
+        .font-script { font-family: 'Great Vibes', cursive; }
+
+        /* Animations */
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(2deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+        .lotus-icon {
+            display: inline-block;
+            animation: float 4s ease-in-out infinite;
+            color: var(--rich-gold);
+            font-size: 2.5rem;
+        }
+
+        /* Love Symbols Decoration */
+        .love-symbol {
+            position: fixed;
+            pointer-events: none;
+            z-index: 10000;
+            font-size: 1.5rem;
+            user-select: none;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) translateX(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) translateX(100px) rotate(360deg); opacity: 0; }
+        }
+
+        /* UI Elements */
+        .mandap-arch {
+            border: 2px solid var(--rich-gold);
+            border-radius: 500px 500px 0 0;
+            padding: 50px 20px;
+            background: white;
+            box-shadow: 0 15px 35px rgba(10, 77, 60, 0.05);
+        }
+
+        .timer-unit {
+            background: var(--soft-tan);
+            color: var(--emerald-green);
+            padding: 12px;
+            min-width: 75px;
+            border-radius: 12px;
+            border-bottom: 3px solid var(--rich-gold);
+        }
+
+        .btn-location {
+            background-color: var(--emerald-green);
+            color: var(--accent-gold);
+            padding: 18px 40px;
+            border-radius: 50px;
+            font-family: 'Cinzel', serif;
+            letter-spacing: 2px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            border: 2px solid var(--accent-gold);
+            box-shadow: 0 10px 20px rgba(10, 77, 60, 0.3);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            animation: pulse-gold 2s infinite;
+        }
+
+        @keyframes pulse-gold {
+            0% { box-shadow: 0 0 0 0px rgba(212, 175, 55, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(212, 175, 55, 0); }
+            100% { box-shadow: 0 0 0 0px rgba(212, 175, 55, 0); }
+        }
+
+        .btn-gold {
+            background: var(--rich-gold);
+            color: white;
+            padding: 18px 45px;
+            border-radius: 50px;
+            font-family: 'Cinzel', serif;
+            letter-spacing: 3px;
+            box-shadow: 0 10px 25px rgba(197, 160, 89, 0.3);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        #main-content { opacity: 0; position: relative; z-index: 2; }
+        .is-opened #main-content { opacity: 1; transition: opacity 2s ease 1s; }
+
+        #music-control {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            z-index: 10002;
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid var(--rich-gold);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            color: var(--emerald-green);
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .is-opened #music-control { display: flex; }
+    </style>
+</head>
+<body>
+
+    <div class="bg-pattern"></div>
+
+    <audio id="weddingMusic" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <button id="music-control" onclick="toggleMusic()">
+        <i id="music-icon" class="bi bi-volume-up-fill text-xl"></i>
+    </button>
+
+    <div id="invitation-wrapper">
+        <div class="curtain-panel curtain-left"></div>
+        <div class="center-seal">
+            <div class="mb-6 inline-block p-1 bg-white rounded-full shadow-2xl">
+                <img src="pic4.jpg" alt="Ganesha" class="w-28 h-28 rounded-full object-cover border-4 border-rich-gold">
+            </div>
+            <h2 class="text-white font-cinzel tracking-[0.4em] text-xs mb-3">INVITATION</h2>
+            <p class="text-soft-tan font-script text-6xl mb-10">K & C</p>
+            <button class="btn-gold" onclick="startInvitation()">VIEW INVITATION</button>
+        </div>
+        <div class="curtain-panel curtain-right"></div>
+    </div>
+
+    <main id="main-content" class="max-w-2xl mx-auto px-6 py-24">
+        
+        <header class="text-center mb-16" data-aos="fade-up">
+            <p class="font-cinzel text-xs tracking-[0.5em] text-rich-gold mb-6 uppercase">A New Beginning</p>
+            <div class="lotus-icon mb-4"><i class="bi bi-flower1"></i></div>
+            <h1 class="font-playfair text-6xl font-bold italic mb-6">The Wedding</h1>
+        </header>
+
+        <div class="mandap-arch text-center mb-20" data-aos="zoom-in">
+            <h2 class="font-cinzel text-4xl md:text-5xl font-black mb-4">KARTHIK</h2>
+            <div class="flex items-center justify-center gap-4 my-6">
+                <div class="h-[1px] w-12 bg-rich-gold/40"></div>
+                <span class="font-script text-5xl text-rich-gold">with</span>
+                <div class="h-[1px] w-12 bg-rich-gold/40"></div>
+            </div>
+            <h2 class="font-cinzel text-4xl md:text-5xl font-black">CHITRA</h2>
+        </div>
+
+        <div id="countdown" class="flex justify-center gap-3 md:gap-5 mb-24" data-aos="fade-up">
+            <div class="timer-unit"><span id="days" class="text-2xl font-bold">00</span><div class="text-[9px] uppercase tracking-tighter">Days</div></div>
+            <div class="timer-unit"><span id="hours" class="text-2xl font-bold">00</span><div class="text-[9px] uppercase tracking-tighter">Hours</div></div>
+            <div class="timer-unit"><span id="mins" class="text-2xl font-bold">00</span><div class="text-[9px] uppercase tracking-tighter">Mins</div></div>
+            <div class="timer-unit"><span id="secs" class="text-2xl font-bold">00</span><div class="text-[9px] uppercase tracking-tighter">Secs</div></div>
+        </div>
+
+        <div class="relative mb-24 px-4" data-aos="fade-up">
+            <img src="pic.jpeg" alt="Couple" class="w-full rounded shadow-2xl border-8 border-white">
+        </div>
+
+        <div class="text-center space-y-16 mb-28" data-aos="fade-up">
+            <div class="bg-white p-10 rounded-xl shadow-sm border border-soft-tan">
+                <h3 class="font-cinzel text-rich-gold tracking-widest text-xs mb-6 uppercase">The Sacred Ceremony</h3>
+                <p class="font-playfair text-4xl font-bold mb-2">25 • 05 • 2026</p>
+                <p class="text-emerald-green/60 font-semibold italic text-lg">10:30 AM to 12:00 PM</p>
+            </div>
+
+            <div class="py-8">
+                <h3 class="font-cinzel text-rich-gold tracking-widest text-xs mb-6 uppercase">The Venue</h3>
+                <p class="font-playfair text-2xl leading-relaxed mb-10">
+                    6, SAKKIYA NAYANAR STREET,<br>
+                    PALAYAMKOTTAI, TIRUNELVELI,<br>
+                    TAMIL NADU - 627002
+                </p>
+                
+                <a href="https://share.google/9y15ThyJXlybkx5a6" class="btn-location" target="_blank">
+                    <i class="bi bi-geo-alt-fill"></i>
+                    OPEN IN GOOGLE MAPS
+                </a>
+            </div>
+        </div>
+
+        <footer class="text-center py-20 border-t border-soft-tan">
+            <div class="lotus-icon text-3xl mb-8"><i class="bi bi-flower3"></i></div>
+            <p class="font-playfair italic text-2xl mb-8">“Where there is love, there is life.”</p>
+            <p class="font-cinzel text-[10px] tracking-[0.5em] text-rich-gold uppercase">Karthik & Chitra Wedding</p>
+        </footer>
+
+    </main>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        let scrollRef;
+        const music = document.getElementById('weddingMusic');
+        const musicIcon = document.getElementById('music-icon');
+
+        function createLoveSymbol() {
+            const symbols = ['❤️', '🌸', '✨', '💕', '🌹'];
+            const symbol = document.createElement('div');
+            symbol.className = 'love-symbol';
+            symbol.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
+            symbol.style.left = Math.random() * 100 + 'vw';
+            symbol.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            symbol.style.opacity = Math.random();
+            document.body.appendChild(symbol);
+            setTimeout(() => symbol.remove(), 7000);
+        }
+
+        function startInvitation() {
+            music.volume = 0;
+            music.play().catch(e => console.log("Audio blocked"));
+            
+            let vol = 0;
+            const fadeIn = setInterval(() => {
+                if (vol < 0.4) {
+                    vol += 0.05;
+                    music.volume = vol;
+                } else {
+                    clearInterval(fadeIn);
+                }
+            }, 200);
+
+            document.body.classList.add('is-opened');
+            
+            // Start love symbols
+            for(let i=0; i<25; i++) {
+                setTimeout(createLoveSymbol, i * 150);
+            }
+            setInterval(createLoveSymbol, 600);
+
+            setTimeout(() => {
+                AOS.init({ duration: 1200, once: true });
+                setTimeout(beginAutoScroll, 1800);
+            }, 500);
+
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+        }
+
+        function toggleMusic() {
+            if (music.paused) {
+                music.play();
+                musicIcon.classList.replace('bi-volume-mute-fill', 'bi-volume-up-fill');
+            } else {
+                music.pause();
+                musicIcon.classList.replace('bi-volume-up-fill', 'bi-volume-mute-fill');
+            }
+        }
+
+        function beginAutoScroll() {
+            const speed = 1.2;
+            function scroll() {
+                window.scrollBy(0, speed);
+                if ((window.innerHeight + window.pageYOffset) >= document.body.offsetHeight - 5) {
+                    cancelAnimationFrame(scrollRef);
+                } else {
+                    scrollRef = requestAnimationFrame(scroll);
+                }
+            }
+            scrollRef = requestAnimationFrame(scroll);
+            const cancel = () => cancelAnimationFrame(scrollRef);
+            window.addEventListener('wheel', cancel, { once: true });
+            window.addEventListener('touchstart', cancel, { once: true });
+        }
+
+        function updateCountdown() {
+            const weddingDate = new Date('May 25, 2026 10:30:00').getTime();
+            const now = new Date().getTime();
+            const gap = weddingDate - now;
+            if (gap > 0) {
+                const second = 1000, minute = second * 60, hour = minute * 60, day = hour * 24;
+                document.getElementById('days').innerText = Math.floor(gap / day).toString().padStart(2, '0');
+                document.getElementById('hours').innerText = Math.floor((gap % day) / hour).toString().padStart(2, '0');
+                document.getElementById('mins').innerText = Math.floor((gap % hour) / minute).toString().padStart(2, '0');
+                document.getElementById('secs').innerText = Math.floor((gap % minute) / second).toString().padStart(2, '0');
+            }
+        }
+    </script>
+</body>
+</html>
